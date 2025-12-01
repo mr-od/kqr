@@ -1,16 +1,42 @@
-# React + Vite
+# KuytQR Demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+KuytQR is a demo multi-merchant payment dashboard. It showcases merchant onboarding, QR generation, and simple analytics in a single-page React app styled with Tailwind CSS.
 
-Currently, two official plugins are available:
+## What it does
+- Auth shell: demo login (no real auth) drops you into the dashboard.
+- Dashboard: today’s snapshot cards (merchants, consumers, transactions, revenue) and recent activity feed.
+- Merchants: searchable cards with bank + account details, quick actions, and “Generate QR” to render a mock QR on canvas for the selected merchant.
+- Add Merchant modal: capture business name, bank selection, account number/name (demo-only, not persisted).
+- Transactions: table with reference, merchant, amount (₦, locale formatted), status badges, and a view action stub.
+- Consumers & Settings: placeholder sections to illustrate future expansion.
+- Responsive shell: collapsible sidebar on mobile; sticky header with localized date.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
+- React + Vite
+- Tailwind CSS
+- lucide-react icons
+- Nginx (for containerized static serving)
 
-## React Compiler
+## Getting started
+```bash
+npm install
+npm run dev
+```
+Open the printed URL (default http://localhost:5173).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Production build
+```bash
+npm run build
+npm run preview   # optional local preview of the built assets
+```
 
-## Expanding the ESLint configuration
+## Docker / Compose
+Build and serve via Nginx:
+```bash
+docker compose up --build
+```
+Visit http://localhost:8080 (mapped to container port 80).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Notes
+- All data is in-memory demo data; no backend or persistence.
+- QR images are mock canvases (randomized modules) to illustrate the flow. Replace with a real QR generator for production use.***
